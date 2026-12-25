@@ -46,3 +46,19 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify published Vite assets
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          for attempt in $(seq 1 36); do
+            if html=$(curl --fail --silent --show-error "$PAGE_URL"); then
+              if printf '%s' "$html" | grep -Eq 'href="/MountainJeepSimulator/assets/[^"]+\.css"' &&
+                 printf '%s' "$html" | grep -Eq 'src="/MountainJeepSimulator/assets/[^"]+\.js"'; then
+                echo "Published HTML references the built CSS and JavaScript bundles."
+                exit 0
+              fi
+            fi
+            sleep 5
+          done
+          echo "::error::Pages is not serving the Vite dist artifact. Set Settings > Pages > Source to GitHub Actions; a branch-based Jekyll deployment may be overwriting this deployment."
+          exit 1

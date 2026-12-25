@@ -34,5 +34,6 @@ The Vite `base` is set to `/MountainJeepSimulator/`, and `.github/workflows/depl
 
 1. Push these changes to the repository's `main` branch.
 2. In GitHub, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
-3. Wait for the **Deploy Hill Trails to GitHub Pages** workflow to finish successfully.
-4. Open `https://rakib6263-rhr.github.io/MountainJeepSimulator/` and hard-refresh. In browser developer tools, confirm the CSS and JavaScript load from `/MountainJeepSimulator/assets/` without 404s.
+3. If an automatically generated `pages-build-deployment` workflow runs **Build with Jekyll**, Pages is still configured to deploy from a branch; that deployment can overwrite the Vite artifact. Switching the Pages source to **GitHub Actions** stops the branch deployment.
+4. Wait for the **Deploy Hill Trails to GitHub Pages** workflow's **Verify published Vite assets** step to pass.
+5. Open `https://rakib6263-rhr.github.io/MountainJeepSimulator/` and hard-refresh. In browser developer tools, confirm the CSS and JavaScript load from `/MountainJeepSimulator/assets/` without 404s.
