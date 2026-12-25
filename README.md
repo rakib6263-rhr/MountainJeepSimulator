@@ -8,9 +8,9 @@ A standalone, browser-based off-road driving game set in a procedural mountain l
 2. Open a terminal in this project folder.
 3. Run `npm install`.
 4. Run `npm run dev`.
-5. Open the local URL printed by Vite (normally `http://localhost:5173`).
+5. Open the project base URL printed by Vite (normally `http://localhost:5173/MountainJeepSimulator/`).
 
-For a production check, run `npm run build`, then `npm run preview` and open the preview URL. The development server can be reached from a phone on the same Wi-Fi using the computer's LAN IP and Vite's printed port.
+For a production check, run `npm run build`, then `npm run preview` and open `http://localhost:4173/MountainJeepSimulator/`. The development server can be reached from a phone on the same Wi-Fi using the computer's LAN IP and Vite's printed port, followed by `/MountainJeepSimulator/`.
 
 ## Controls
 
@@ -25,3 +25,14 @@ The current playable build includes two distinct challenge routes (Rainforest De
 ## Before publishing
 
 Run the production build and test in current desktop Chrome/Firefox and Android Chrome on a real device. Check landscape touch controls, browser audio permissions, frame rate on target devices, and the production host's HTTPS/static asset handling. Three.js and Rapier are npm dependencies bundled by Vite; the optional Google Fonts import falls back to system fonts if unavailable.
+
+## Deploy to GitHub Pages
+
+This is a Vite source project. Do not publish the repository root as the Pages site: `index.html` points to the Vite entry module, and the stylesheet is imported by that module. Publishing the unbuilt source leaves the CSS unloaded and sends root-relative source URLs to the wrong location on a project site.
+
+The Vite `base` is set to `/MountainJeepSimulator/`, and `.github/workflows/deploy.yml` builds and deploys only `dist/`. To deploy:
+
+1. Push these changes to the repository's `main` branch.
+2. In GitHub, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
+3. Wait for the **Deploy Hill Trails to GitHub Pages** workflow to finish successfully.
+4. Open `https://rakib6263-rhr.github.io/MountainJeepSimulator/` and hard-refresh. In browser developer tools, confirm the CSS and JavaScript load from `/MountainJeepSimulator/assets/` without 404s.

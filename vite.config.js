@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
+  base: '/MountainJeepSimulator/',
   build: {
     rollupOptions: {
       output: {
