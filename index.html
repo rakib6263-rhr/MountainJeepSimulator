@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#101815" />
+    <meta name="description" content="Take the wheel on Bangladesh's wild mountain trails." />
+    <title>Hill Trails — Bangladesh Off-road Simulator</title>
+  </head>
+  <body>
+    <div id="game"></div>
+    <div class="vignette"></div>
+    <main id="app">
+      <section id="main-menu" class="screen active">
+        <div class="topbar">
+          <div class="brand"><span class="brand-mark">H</span><div><b>HILL TRAILS</b><small>BANGLADESH · OFF-ROAD SIMULATOR</small></div></div>
+          <button class="icon-btn sound-toggle" title="Toggle sound" aria-label="Toggle sound">♫ <span>SOUND ON</span></button>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="live-dot"></span> CHITTAGONG HILL TRACTS</p>
+          <h1>FIND YOUR<br /><em>OWN WAY.</em></h1>
+          <p class="hero-desc">Mist on the ridgeline. Mud on the tires.<br />The trail is yours to discover.</p>
+          <div class="hero-actions">
+            <button id="play-btn" class="primary-btn"><span>START DRIVING</span><b>↗</b></button>
+            <button id="garage-btn" class="text-btn">VEHICLE GARAGE <span>→</span></button>
+          </div>
+        </div>
+        <div class="menu-footer"><span>01 — 03 <i></i> MOUNTAIN PASS</span><span>BUILT FOR THE LONG WAY ROUND</span></div>
+        <nav class="menu-links"><button id="levels-btn">ROUTES</button><button id="settings-btn">SETTINGS</button><span>v1.0 · EARLY ACCESS</span></nav>
+      </section>
+
+      <section id="garage-screen" class="screen panel-screen">
+        <header class="panel-header"><button class="back-btn" data-back>← <span>BACK</span></button><div class="panel-title">VEHICLE <em>GARAGE</em></div><div class="currency">✦ <span id="credit-count">000</span> <small>TRAIL CREDITS</small></div></header>
+        <div class="garage-info"><div><p class="eyebrow">YOUR CURRENT RIDE</p><h2 id="vehicle-name">Ridge Runner</h2><p id="vehicle-desc">A dependable trail companion built for the steep way up.</p></div><div class="vehicle-stats" id="vehicle-stats"></div></div>
+        <div class="garage-hint">DRAG TO INSPECT <span>↔</span></div>
+        <div class="vehicle-selector" id="vehicle-selector"></div>
+        <button id="garage-drive" class="primary-btn garage-drive"><span>TAKE THIS RIDE</span><b>↗</b></button>
+      </section>
+
+      <section id="routes-screen" class="screen panel-screen">
+        <header class="panel-header"><button class="back-btn" data-back>← <span>BACK</span></button><div class="panel-title">CHOOSE YOUR <em>ROUTE</em></div><div class="currency">✦ <span id="route-credits">000</span> <small>TRAIL CREDITS</small></div></header>
+        <div class="route-layout">
+          <article class="route-card selected" data-level="0"><span class="route-number">01</span><div class="route-art art-one"></div><div class="route-copy"><p class="eyebrow">BANDARBAN · 4 CHECKPOINTS</p><h2>Cloudline Pass</h2><p>First light over the ridge. A winding introduction to the hills.</p><div class="route-meta"><span>↗ 3.2 KM</span><span>◈ BEGINNER</span></div></div><span class="route-check">✓</span></article>
+          <article class="route-card locked" data-level="1"><span class="route-number">02</span><div class="route-art art-two"></div><div class="route-copy"><p class="eyebrow">RANGAMATI · 5 CHECKPOINTS</p><h2>Rainforest Descent</h2><p>Steep switchbacks and a slick forest floor after the rain.</p><div class="route-meta"><span>↗ 4.8 KM</span><span>◈ INTERMEDIATE</span></div><small>COMPLETE CLOUDLINE PASS TO UNLOCK</small></div><span class="route-lock">⌑</span></article>
+          <button id="free-drive" class="free-drive"><span>∞</span><div><b>FREE DRIVE</b><small>NO TIMER. JUST YOU AND THE TRAIL.</small></div><span>→</span></button>
+        </div>
+        <button id="route-start" class="primary-btn route-start"><span>DRIVE CLOUDLINE PASS</span><b>↗</b></button>
+      </section>
+
+      <section id="settings-screen" class="screen panel-screen">
+        <header class="panel-header"><button class="back-btn" data-back>← <span>BACK</span></button><div class="panel-title">GAME <em>SETTINGS</em></div><div></div></header>
+        <div class="settings-card">
+          <label class="setting-row"><span><b>Graphics quality</b><small>Adjust detail for your device</small></span><select id="quality-select"><option value="low">Low · smoother</option><option value="medium" selected>Medium · balanced</option><option value="high">High · detailed</option></select></label>
+          <label class="setting-row"><span><b>Sound effects</b><small>Engine and trail ambience</small></span><input id="sound-range" type="range" min="0" max="100" value="65" /></label>
+          <label class="setting-row"><span><b>Driving help</b><small>Gentler steering at low speed</small></span><input id="assist-toggle" type="checkbox" checked /></label>
+          <p class="settings-note">Settings are saved on this device. Performance depends on your browser and graphics hardware.</p>
+        </div>
+      </section>
+
+      <section id="hud" class="screen">
+        <div class="hud-top"><div class="hud-route"><span class="hud-label">ROUTE 01</span><b id="hud-route-name">CLOUDLINE PASS</b></div><div class="checkpoint-pill"><span>CHECKPOINT</span><b id="checkpoint-progress">01 <small>/ 04</small></b></div><div class="hud-time"><span>TIME</span><b id="timer">00:00.0</b></div><button id="pause-btn" class="hud-icon">Ⅱ</button></div>
+        <div class="next-checkpoint"><span class="checkpoint-dot"></span><span>NEXT GATE</span><b id="checkpoint-distance">-- m</b></div>
+        <div class="hud-bottom"><div class="speed-box"><b id="speed">0</b><span>KM/H</span></div><div class="gear-box"><span>GEAR</span><b id="gear">N</b></div><div class="hud-controls-hint">WASD <i>DRIVE</i> &nbsp; SPACE <i>HANDBRAKE</i> &nbsp; C <i>CAMERA</i></div><button id="camera-btn" class="hud-action">CAM <b>↻</b></button><button id="reset-btn" class="hud-action">RESET <b>⟲</b></button></div>
+        <div id="touch-controls" class="touch-controls">
+          <div class="touch-steer"><button data-control="left">◀</button><button data-control="right">▶</button></div>
+          <div class="touch-drive"><button data-control="reverse" class="reverse-touch">R</button><button data-control="brake">BRAKE</button><button data-control="gas" class="gas-touch">GO</button></div>
+        </div>
+      </section>
+
+      <section id="pause-screen" class="screen modal-screen">
+        <div class="modal-card"><p class="eyebrow">TAKE A BREATHER</p><h2>TRAIL <em>PAUSED</em></h2><p>That ridge isn't going anywhere.</p><button id="resume-btn" class="primary-btn"><span>BACK TO DRIVING</span><b>↗</b></button><button id="pause-restart" class="modal-link">RESTART ROUTE</button><button id="pause-menu" class="modal-link">RETURN TO MENU</button></div>
+      </section>
+      <section id="finish-screen" class="screen modal-screen">
+        <div class="modal-card"><p class="eyebrow">ROUTE COMPLETE</p><h2>YOU FOUND<br /><em>THE WAY.</em></h2><div class="finish-stats"><span>TIME <b id="finish-time">00:00</b></span><span>FAULTS <b id="finish-faults">0</b></span><span>REWARD <b id="finish-reward">+100</b></span></div><button id="finish-next" class="primary-btn"><span>NEXT ROUTE</span><b>↗</b></button><button id="finish-menu" class="modal-link">BACK TO MENU</button></div>
+      </section>
+      <div id="toast" class="toast"></div>
+      <div id="mobile-start" class="mobile-start"><button id="mobile-play" class="primary-btn"><span>TAP TO DRIVE</span><b>↗</b></button><small>FOR THE BEST VIEW, TURN YOUR DEVICE SIDEWAYS</small></div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
